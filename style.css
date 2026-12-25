@@ -1,0 +1,1023 @@
+/* =========================================================
+   PAINFUL ARTHROPLASTY NAVIGATOR
+   PAN MVP v1
+   AI-assisted design by Dr. Soheil Mehdipoor
+========================================================= */
+
+/* =========================
+   1. ROOT AND RESET
+========================= */
+
+:root {
+  --navy: #10243a;
+  --navy-light: #193b5b;
+  --blue: #2876b8;
+  --blue-light: #eaf3fb;
+
+  --green: #23845b;
+  --green-light: #eaf6ef;
+
+  --red: #bd3b3b;
+  --red-light: #fff0f0;
+
+  --orange: #a96816;
+  --orange-light: #fff6e8;
+
+  --purple: #6853a2;
+  --purple-light: #f1edfa;
+
+  --bg: #f3f6fa;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+
+  --text: #263445;
+  --muted: #687789;
+  --border: #dce4ec;
+
+  --radius: 12px;
+  --shadow: 0 3px 14px rgba(16, 36, 58, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================
+   2. HEADER
+========================= */
+
+.app-header {
+  background: linear-gradient(
+    135deg,
+    var(--navy),
+    var(--navy-light)
+  );
+  color: white;
+  padding: 24px 18px;
+  box-shadow: var(--shadow);
+}
+
+.header-inner {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+}
+
+.brand p {
+  margin: 5px 0 0;
+  color: #d6e5f2;
+  font-size: 13px;
+}
+
+.header-credit {
+  margin-top: 15px;
+  color: #d9e7f3;
+  font-size: 12px;
+}
+
+/* =========================
+   3. MAIN LAYOUT
+========================= */
+
+.container {
+  width: min(1150px, calc(100% - 32px));
+  margin: 25px auto 50px;
+}
+
+.intro-panel,
+.assessment-panel,
+.results-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+
+.intro-panel h2 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+.intro-panel p {
+  margin-bottom: 8px;
+}
+
+.privacy-note {
+  margin-top: 15px;
+  padding: 13px 15px;
+  background: var(--blue-light);
+  border-left: 4px solid var(--blue);
+  border-radius: 7px;
+  color: #244b6c;
+  font-size: 13px;
+}
+
+/* =========================
+   4. JOINT SELECTION
+========================= */
+
+.module-section {
+  margin: 25px 0;
+}
+
+.module-section h2 {
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+
+.joint-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.joint-card {
+  min-height: 105px;
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 12px;
+  text-align: center;
+  transition: 0.2s ease;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.joint-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.joint-card.active {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  box-shadow: 0 0 0 2px rgba(40,118,184,0.1);
+}
+
+.joint-card strong {
+  display: block;
+  font-size: 22px;
+}
+
+.joint-card span {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* =========================
+   5. SECTION HEADINGS
+========================= */
+
+.assessment-panel h2,
+.results-panel h2 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+.form-section {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-section:last-child {
+  border-bottom: none;
+}
+
+.form-section h3 {
+  margin: 0 0 15px;
+  color: var(--navy-light);
+  font-size: 17px;
+}
+
+.form-section h4 {
+  color: var(--navy-light);
+  margin: 16px 0 10px;
+}
+
+/* =========================
+   6. FORMS
+========================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-weight: 600;
+  color: #34485c;
+  font-size: 13px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #cbd6e1;
+  border-radius: 8px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(40,118,184,0.1);
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9aa7b5;
+}
+
+/* =========================
+   7. QUICK OPTIONS
+========================= */
+
+.pan-quick-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.pan-quick-options button,
+button[data-target][data-value] {
+  background: var(--blue-light);
+  border: 1px solid #c9dced;
+  color: #24577f;
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 12px;
+  transition: 0.15s;
+}
+
+.pan-quick-options button:hover,
+button[data-target][data-value]:hover {
+  background: #d8eaf9;
+}
+
+/* =========================
+   8. VOICE INPUT
+========================= */
+
+.pan-voice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 7px;
+  padding: 7px 12px;
+  border: 1px solid #b8cce0;
+  border-radius: 7px;
+  background: #f1f6fb;
+  color: #315d82;
+  font-size: 12px;
+}
+
+.pan-voice-btn:hover {
+  background: #e4eff8;
+}
+
+.pan-voice-btn.recording {
+  background: var(--red-light);
+  border-color: #e1a3a3;
+  color: var(--red);
+  animation: panPulse 1s infinite;
+}
+
+@keyframes panPulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* =========================
+   9. DIAGNOSIS OPTIONS
+========================= */
+
+.diagnosis-grid,
+#diagnosisOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.pan-diagnosis-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.pan-diagnosis-option:hover {
+  border-color: var(--blue);
+  background: var(--blue-light);
+}
+
+.pan-diagnosis-option input {
+  margin-top: 4px;
+  accent-color: var(--blue);
+}
+
+/* =========================
+   10. STRUCTURED JOINT MODULE
+========================= */
+
+#jointSpecificFields {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pan-joint-data-section,
+.pan-module-group {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 17px;
+}
+
+.pan-module-group h3 {
+  margin: 0 0 14px;
+  color: var(--navy);
+  font-size: 16px;
+}
+
+.pan-structured-field {
+  padding: 13px 0;
+  border-bottom: 1px solid #e4eaf0;
+}
+
+.pan-structured-field:last-child {
+  border-bottom: none;
+}
+
+.pan-field-title {
+  font-weight: 600;
+  color: #354b60;
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+
+.pan-field-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 9px;
+}
+
+.pan-field-status label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.pan-field-status input {
+  accent-color: var(--blue);
+}
+
+.pan-field-detail {
+  font-size: 13px;
+}
+
+/* =========================
+   11. BUTTONS
+========================= */
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+button {
+  border: none;
+}
+
+.btn,
+button.primary,
+button.secondary,
+button.danger {
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-weight: 600;
+  transition: 0.15s ease;
+}
+
+button.primary {
+  background: var(--blue);
+  color: white;
+}
+
+button.primary:hover {
+  background: #1e619a;
+}
+
+button.secondary {
+  background: #e9eef3;
+  color: #34485c;
+  border: 1px solid #d5dee7;
+}
+
+button.secondary:hover {
+  background: #dce5ed;
+}
+
+button.danger {
+  background: var(--red-light);
+  color: var(--red);
+  border: 1px solid #efcaca;
+}
+
+button.danger:hover {
+  background: #ffe3e3;
+}
+
+/* =========================
+   12. RESULTS
+========================= */
+
+.results-panel {
+  margin-top: 25px;
+}
+
+.result-section {
+  margin: 20px 0;
+  padding: 17px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.result-section h3 {
+  margin: 0 0 12px;
+  color: var(--navy);
+}
+
+.result-card {
+  padding: 15px;
+  margin: 12px 0;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.result-card h4 {
+  margin-top: 0;
+  color: var(--navy-light);
+}
+
+#resultStatus {
+  padding: 11px 14px;
+  margin: 15px 0;
+  background: var(--orange-light);
+  color: #80500f;
+  border-left: 4px solid var(--orange);
+  border-radius: 7px;
+  font-weight: 700;
+}
+
+#diagnosticSummary {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.red-flag,
+#redFlagResults {
+  color: var(--red);
+}
+
+#redFlagResults li {
+  margin-bottom: 7px;
+}
+
+#missingResults li {
+  color: #8a5a17;
+}
+
+/* =========================
+   13. EVIDENCE ENGINE
+========================= */
+
+.pan-evidence-engine {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.pan-evidence-warning {
+  padding: 12px 14px;
+  background: var(--orange-light);
+  color: #80500f;
+  border: 1px solid #f0dfc0;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.pan-evidence-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 17px;
+  margin: 13px 0;
+  box-shadow: 0 2px 6px rgba(16,36,58,0.03);
+  break-inside: avoid;
+}
+
+.pan-evidence-card h3 {
+  color: var(--navy);
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.pan-evidence-status {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--blue-light);
+  color: #285d88;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pan-evidence-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pan-evidence-columns section {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e5ebf1;
+}
+
+.pan-evidence-columns strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--navy-light);
+}
+
+.pan-evidence-columns ul {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.pan-evidence-columns li {
+  margin-bottom: 7px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.pan-evidence-empty {
+  color: #8a96a3;
+  font-size: 12px;
+  font-style: italic;
+  margin: 5px 0;
+}
+
+.pan-evidence-report {
+  margin-top: 15px;
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+/* =========================
+   14. PJI RESULTS
+========================= */
+
+#pjiResults {
+  line-height: 1.7;
+}
+
+#pjiResults .pan-evidence-card {
+  border-left: 4px solid var(--purple);
+}
+
+#pjiResults p {
+  font-size: 13px;
+}
+
+/* =========================
+   15. FINAL REPORT
+========================= */
+
+.final-report {
+  margin-top: 25px;
+  padding: 22px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.final-report h2,
+.pan-report-document h2 {
+  color: var(--navy);
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 10px;
+}
+
+.pan-report-document {
+  color: #263445;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.pan-report-document h2 {
+  font-size: 22px;
+}
+
+.pan-report-document h3 {
+  color: var(--navy-light);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 5px;
+  margin-top: 24px;
+  font-size: 16px;
+}
+
+.pan-report-document h4 {
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.pan-report-diagnosis {
+  margin: 14px 0;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  break-inside: avoid;
+}
+
+.pan-report-document ul {
+  padding-left: 22px;
+}
+
+.pan-report-document li {
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.pan-report-document p {
+  margin: 7px 0;
+}
+
+/* =========================
+   16. FOOTER
+========================= */
+
+.disclaimer {
+  margin-top: 25px;
+  padding: 15px;
+  background: #fff7e9;
+  border: 1px solid #f1dfbd;
+  border-radius: 8px;
+  color: #75521d;
+  font-size: 12px;
+}
+
+footer {
+  padding: 25px 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer strong {
+  color: var(--navy);
+}
+
+/* =========================
+   17. PERSIAN / RTL
+========================= */
+
+[dir="rtl"],
+.pan-report-document[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .privacy-note,
+[dir="rtl"] .pan-evidence-warning,
+[dir="rtl"] #resultStatus {
+  border-left: none;
+  border-right: 4px solid var(--blue);
+}
+
+[dir="rtl"] .pan-evidence-columns ul,
+[dir="rtl"] .pan-report-document ul {
+  padding-left: 0;
+  padding-right: 22px;
+}
+
+[dir="rtl"] .pan-evidence-columns li {
+  text-align: right;
+}
+
+[dir="rtl"] input,
+[dir="rtl"] textarea {
+  text-align: right;
+}
+
+[dir="rtl"] .pan-field-status {
+  direction: rtl;
+}
+
+/* =========================
+   18. RESPONSIVE TABLET
+========================= */
+
+@media (max-width: 850px) {
+  .joint-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pan-evidence-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    width: min(100% - 24px, 750px);
+  }
+}
+
+/* =========================
+   19. RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 560px) {
+  body {
+    font-size: 14px;
+  }
+
+  .app-header {
+    padding: 18px 14px;
+  }
+
+  .brand h1 {
+    font-size: 20px;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    font-size: 17px;
+  }
+
+  .container {
+    width: calc(100% - 18px);
+    margin-top: 13px;
+  }
+
+  .intro-panel,
+  .assessment-panel,
+  .results-panel {
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .diagnosis-grid,
+  #diagnosisOptions {
+    grid-template-columns: 1fr;
+  }
+
+  .joint-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .joint-card {
+    min-height: 85px;
+    padding: 13px 8px;
+  }
+
+  .joint-card strong {
+    font-size: 19px;
+  }
+
+  .joint-card span {
+    font-size: 11px;
+  }
+
+  .form-section {
+    padding: 15px 0;
+  }
+
+  .pan-module-group {
+    padding: 12px;
+  }
+
+  .pan-field-status {
+    gap: 10px;
+  }
+
+  .pan-field-status label {
+    font-size: 11px;
+  }
+
+  .action-row {
+    flex-direction: column;
+  }
+
+  .action-row button {
+    width: 100%;
+  }
+
+  .pan-evidence-card {
+    padding: 13px;
+  }
+
+  .final-report {
+    padding: 14px;
+  }
+}
+
+/* =========================
+   20. PRINT
+========================= */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  body {
+    background: white !important;
+    color: #111 !important;
+    font-size: 10pt;
+  }
+
+  .app-header,
+  .intro-panel,
+  .module-section,
+  .assessment-panel,
+  footer,
+  .disclaimer,
+  .action-row,
+  .privacy-note {
+    display: none !important;
+  }
+
+  .container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .results-panel {
+    display: block !important;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .final-report {
+    display: block !important;
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .pan-report-document {
+    font-size: 9pt;
+    color: black;
+  }
+
+  .pan-report-document h2 {
+    font-size: 17pt;
+  }
+
+  .pan-report-document h3 {
+    font-size: 12pt;
+    page-break-after: avoid;
+  }
+
+  .pan-report-diagnosis,
+  .pan-evidence-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .pan-evidence-columns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    display: none !important;
+  }
+
+  a {
+    color: black;
+    text-decoration: none;
+  }
+}
